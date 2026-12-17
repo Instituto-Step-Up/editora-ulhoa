@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editora Ulhoa: biografias e não ficção</title>
+<meta name="description" content="Editora Ulhoa, de Belo Horizonte: biografias e não ficção com fontes verificáveis, e serviços editoriais para autores (parecer, preparação, revisão, ebook e publicação).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #1d2b47;      /* tinta de caneta-tinteiro */
+    --papel: #f6f6f2;      /* papel de arquivo */
+    --grafite: #5f6570;    /* lápis */
+    --arquivo: #2c5a4e;    /* verde de pasta de arquivo */
+    --marca: #f1df7e;      /* marca-texto do fichamento */
+    --fio: #c9ccc4;
+    --medida: 38rem;
+    --margem: 15rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Literata", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--arquivo); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--arquivo); outline-offset: 3px; border-radius: 2px; }
+
+  .folha {
+    max-width: calc(var(--medida) + var(--margem) + 4rem);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Cabeçalho */
+  header.topo {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem; flex-wrap: wrap;
+    padding: 1.75rem 0 0;
+  }
+  .selo { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; color: var(--tinta); text-decoration: none; }
+  .selo span { font-weight: 400; font-style: italic; color: var(--grafite); }
+  nav.topo-nav { display: flex; gap: 1.25rem; font-size: 0.95rem; }
+  nav.topo-nav a { color: var(--tinta); text-decoration: none; }
+  nav.topo-nav a:hover { text-decoration: underline; }
+
+  /* Texto com notas na margem */
+  .bloco { display: grid; grid-template-columns: minmax(0, var(--medida)) var(--margem); column-gap: 3rem; }
+  .bloco > * { grid-column: 1; }
+  .nota {
+    grid-column: 2;
+    font-size: 0.86rem; line-height: 1.5; color: var(--grafite);
+    border-left: 1px solid var(--fio); padding-left: 0.9rem;
+    margin: 0.35rem 0 1rem;
+    align-self: start;
+  }
+  .nota b { color: var(--tinta); font-weight: 500; }
+  sup.ref { font-size: 0.62em; font-weight: 500; color: var(--arquivo); margin-left: 0.08em; }
+
+  /* Abertura */
+  .abertura { padding: 5.5rem 0 4rem; }
+  .abertura h1 {
+    font-size: clamp(2.3rem, 5.4vw, 3.9rem);
+    line-height: 1.08; font-weight: 500; letter-spacing: -0.015em;
+    margin: 0 0 1.75rem; max-width: 16ch;
+  }
+  .abertura .linha-fina { font-size: 1.25rem; line-height: 1.55; margin: 0 0 2.25rem; max-width: 34rem; }
+  .acoes { display: flex; gap: 1rem 1.5rem; flex-wrap: wrap; align-items: center; }
+  .botao {
+    display: inline-block; background: var(--tinta); color: var(--papel);
+    padding: 0.85rem 1.4rem; border-radius: 3px; text-decoration: none; font-weight: 500;
+  }
+  .botao:hover { background: var(--arquivo); }
+  .acoes a.secundario { color: var(--tinta); }
+
+  .notas-abertura { grid-column: 2; grid-row: 2 / span 2; align-self: start; padding-top: 0.2rem; }
+  .notas-abertura .nota { margin-top: 0; }
+  /* Notas da abertura aparecem uma a uma: o único movimento da página */
+  @media (prefers-reduced-motion: no-preference) {
+    .abertura .nota { animation: surge 0.6s ease both; }
+    .abertura .nota:nth-of-type(1) { animation-delay: 0.5s; }
+    .abertura .nota:nth-of-type(2) { animation-delay: 0.9s; }
+    .abertura .nota:nth-of-type(3) { animation-delay: 1.3s; }
+    @keyframes surge { from { opacity: 0; transform: translateY(4px); } }
+  }
+
+  /* Seções */
+  section.parte { border-top: 1px solid var(--fio); padding: 3.5rem 0 3rem; }
+  section.parte h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; margin: 0 0 1.25rem; letter-spacing: -0.005em; }
+  section.parte h3 { font-size: 1.1rem; font-weight: 700; margin: 1.75rem 0 0.35rem; }
+  p { margin: 0 0 1.1rem; }
+
+  /* Trecho marcado, como num fichamento */
+  .fichado { background: linear-gradient(transparent 55%, var(--marca) 55%); padding: 0 0.1em; }
+
+  ol.passos { list-style: none; counter-reset: passo; padding: 0; margin: 0.5rem 0 1.5rem; }
+  ol.passos li { counter-increment: passo; position: relative; padding-left: 2.6rem; margin-bottom: 1.1rem; }
+  ol.passos li::before {
+    content: counter(passo); position: absolute; left: 0; top: 0.05rem;
+    width: 1.75rem; height: 1.75rem; border: 1px solid var(--tinta); border-radius: 50%;
+    display: grid; place-items: center; font-size: 0.85rem; font-weight: 500;
+  }
+  ol.passos li strong { font-weight: 700; }
+
+  dl.servicos { margin: 0.5rem 0 0; }
+  dl.servicos dt { font-weight: 700; margin-top: 1.2rem; }
+  dl.servicos dd { margin: 0.2rem 0 0; }
+
+  .chamada {
+    margin-top: 2rem; padding: 1.5rem 1.6rem; background: #fff;
+    border: 1px solid var(--fio); border-left: 4px solid var(--arquivo); border-radius: 3px;
+  }
+  .chamada p:last-child { margin-bottom: 0; }
+
+  footer.pe { border-top: 1px solid var(--fio); padding: 2rem 0 3rem; font-size: 0.9rem; color: var(--grafite); }
+  footer.pe p { margin: 0 0 0.5rem; max-width: var(--medida); }
+
+  /* Telas estreitas: notas entram no fluxo do texto */
+  @media (max-width: 58rem) {
+    .bloco { grid-template-columns: minmax(0, 1fr); }
+    .nota { grid-column: 1; margin: -0.4rem 0 1.4rem; }
+    .notas-abertura { grid-column: 1; grid-row: auto; order: 3; margin-top: 2rem; }
+    .notas-abertura .nota { margin: 0 0 0.8rem; }
+    .abertura { padding: 3.5rem 0 2.5rem; }
+    nav.topo-nav { gap: 1rem; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <header class="topo">
+    <a class="selo" href="#inicio">Editora Ulhoa <span>Belo Horizonte</span></a>
+    <nav class="topo-nav" aria-label="Seções">
+      <a href="#autores">Para autores</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#ia">Como usamos IA</a>
+      <a href="#privacidade">Privacidade</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <div class="abertura bloco">
+      <h1>Vidas contadas com nota de rodapé.</h1>
+      <p class="linha-fina">Publicamos biografias e livros de não ficção em que cada afirmação aponta para uma fonte<sup class="ref">1</sup>. E levamos o manuscrito de outros autores do arquivo de texto até a livraria<sup class="ref">2</sup>, sempre com um editor no caminho<sup class="ref">3</sup>.</p>
+      <div class="acoes">
+        <a class="botao" id="enviar-topo" href="#autores">Enviar meu manuscrito</a>
+        <a class="secundario" href="#servicos">Ver os serviços</a>
+      </div>
+      <div class="notas-abertura" aria-label="Notas">
+        <aside class="nota"><b>1.</b> Documentos, entrevistas com termo de cessão, processos, jornais e livros. Tudo fica listado nas notas do livro.</aside>
+        <aside class="nota"><b>2.</b> Parecer editorial, preparação de texto, revisão, ebook, ISBN e publicação nas lojas.</aside>
+        <aside class="nota"><b>3.</b> Nenhum texto sai daqui sem a revisão de um editor.</aside>
+      </div>
+    </div>
+
+    <section class="parte bloco" id="autores" aria-labelledby="t-autores">
+      <h2 id="t-autores">Para autores: o que acontece depois que você envia</h2>
+      <p>O envio é por um formulário. Você conta sobre o livro, diz o que precisa e anexa o arquivo em Word, PDF ou texto.</p>
+      <ol class="passos">
+        <li><strong>Leitura completa.</strong> O manuscrito é lido do começo ao fim antes de qualquer opinião.</li>
+        <li><strong>Parecer editorial.</strong> Você recebe o que funciona, o que precisa mudar, para quem é o livro e o nível de revisão necessário.</li>
+        <li><strong>Orçamento.</strong> Calculado pelo tamanho do texto e pelos serviços escolhidos, com prazo de cada etapa.</li>
+        <li><strong>Preparação e revisão.</strong> Correções de norma culta, padronização e clareza, com relatório de tudo o que mudou. O texto é seu: nada de conteúdo muda sem a sua aprovação.</li>
+        <li><strong>Publicação.</strong> Capa, ebook, ISBN e cadastro nas lojas, se você quiser publicar com a gente.</li>
+      </ol>
+      <aside class="nota">O parecer e o orçamento chegam por e-mail. O prazo depende do tamanho do texto e é informado já no primeiro contato.</aside>
+      <div class="chamada">
+        <p>Antes de enviar, leia a seção <a href="#privacidade">Privacidade</a>. Seu manuscrito fica guardado com acesso restrito e só é usado para o seu projeto.</p>
+        <p><a class="botao" id="enviar" href="https://docs.google.com/forms/d/e/1FAIpQLSfoBG_gl8H67ZXqpNmGmQoVUqMuPxhxPRBnK-4d3KUoddDFVw/viewform" rel="noopener">Abrir o formulário de envio</a></p>
+      </div>
+    </section>
+
+    <section class="parte bloco" id="servicos" aria-labelledby="t-servicos">
+      <h2 id="t-servicos">Serviços</h2>
+      <p>Cada serviço pode ser contratado sozinho. O orçamento é por lauda ou por pacote, conforme o tamanho e o estado do texto.</p>
+      <dl class="servicos">
+        <dt>Leitura crítica e parecer</dt>
+        <dd>Uma avaliação franca do livro: proposta, estrutura, texto, público e caminhos de publicação.</dd>
+        <dt>Preparação de texto</dt>
+        <dd>Norma culta, padronização e clareza, em três níveis de intervenção, com relatório de alterações para você aprovar.</dd>
+        <dt>Checagem de fatos</dt>
+        <dd>Para não ficção: conferimos datas, nomes, números e citações contra as fontes, e apontamos o que não tem sustentação.</dd>
+        <dt>Triagem de riscos</dt>
+        <dd>Leitura atenta a trechos sobre pessoas vivas, privacidade e uso de obras de terceiros. Não substitui advogado; indicamos quando consultar um.</dd>
+        <dt>Revisão de provas</dt>
+        <dd>A última leitura antes da publicação: digitação, acentuação, pontuação e tipografia.</dd>
+        <dt>Textos de capa e de loja</dt>
+        <dd>Contracapa, orelhas, sinopses, biografia do autor e palavras-chave para as lojas.</dd>
+        <dt>Ebook e publicação</dt>
+        <dd>Arquivos EPUB e Kindle, ISBN e ficha catalográfica, cadastro na Amazon e em outras lojas.</dd>
+      </dl>
+      <aside class="nota">Capa e diagramação do livro impresso são feitas com designers parceiros.</aside>
+    </section>
+
+    <section class="parte bloco" id="ia" aria-labelledby="t-ia">
+      <h2 id="t-ia">Como usamos inteligência artificial</h2>
+      <p>Usamos ferramentas de IA em várias etapas, e preferimos dizer isso com clareza.</p>
+      <p><span class="fichado">Nos livros da casa, a IA trabalha sobre fontes, não no lugar delas.</span> O texto é redigido com apoio de IA a partir de documentos e entrevistas pesquisados e fichados. Nenhum fato, citação ou cena é inventado, e cada afirmação aponta para uma fonte nas notas. Esses livros trazem uma nota sobre o método e são declarados como conteúdo gerado por IA nas lojas que pedem isso.</p>
+      <p>No trabalho com autores, a IA ajuda a ler, preparar e revisar. O texto continua sendo do autor, que aprova cada alteração.</p>
+      <p>Em todos os casos, um editor humano revisa o resultado antes de ele chegar a você ou ao leitor.</p>
+    </section>
+
+    <section class="parte bloco" id="privacidade" aria-labelledby="t-priv">
+      <h2 id="t-priv">Privacidade</h2>
+      <p>Os dados do formulário (nome, contato e informações sobre o livro) e o arquivo do manuscrito são usados apenas para avaliar o seu projeto, fazer o orçamento e prestar o serviço contratado, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+      <p>O manuscrito fica guardado com acesso restrito à editora. Ele é processado com ferramentas de IA, sob supervisão humana, e não é publicado, compartilhado nem usado para outro fim. Você pode pedir a qualquer momento que seus dados e seu arquivo sejam apagados, pelo próprio formulário ou respondendo ao nosso e-mail.</p>
+      <aside class="nota">Antes de assinar qualquer contrato, você recebe o escopo, o preço e os prazos por escrito.</aside>
+    </section>
+  </main>
+
+  <footer class="pe">
+    <p>Editora Ulhoa, Belo Horizonte (MG).</p>
+    <p>Contato e envio de originais pelo <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoBG_gl8H67ZXqpNmGmQoVUqMuPxhxPRBnK-4d3KUoddDFVw/viewform" rel="noopener">formulário</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

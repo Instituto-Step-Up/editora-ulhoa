@@ -7,7 +7,7 @@
 <meta name="description" content="Editora Ulhoa, de Belo Horizonte: biografias e não ficção com fontes verificáveis, e serviços editoriais para autores (parecer, preparação, revisão, ebook e publicação).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400;1,7..72,500&family=VT323&display=swap" rel="stylesheet">
 <style>
   :root {
     --tinta: #1d2b47;      /* tinta de caneta-tinteiro */
@@ -134,6 +134,38 @@
     .abertura { padding: 3.5rem 0 2.5rem; }
     nav.topo-nav { gap: 1rem; font-size: 0.9rem; }
   }
+  /* escritório em pixel art */
+  .tela-escritorio { margin: 1.5rem 0 1.75rem; }
+  .moldura { background: #1b1f2a; border-radius: 6px; padding: 0 6px 6px; box-shadow: 0 0 0 1px #0f121a; }
+  .moldura .barra { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; color: #8d93a3; font: 15px/1 "VT323", ui-monospace, monospace; }
+  .moldura .barra span { width: 10px; height: 10px; border-radius: 50%; background: #3a4050; }
+  .moldura .barra b { font-weight: 400; margin-left: 8px; }
+  .moldura canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; cursor: pointer; border-radius: 2px; }
+  .tela-escritorio figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 0.9rem; }
+  .escritorio .etapa { margin: 0; max-width: var(--medida); min-height: 3em; }
+  .escritorio .etapa b { font-weight: 700; }
+  .escritorio .pausa {
+    font: inherit; font-size: 0.9rem; color: var(--tinta); background: transparent;
+    border: 1px solid var(--tinta); border-radius: 3px; padding: 0.35rem 0.8rem; cursor: pointer;
+  }
+  .escritorio .pausa:hover { background: var(--tinta); color: var(--papel); }
+  .escritorio .equipe-titulo { font-weight: 700; margin: 0 0 0.5rem; }
+  .escritorio .equipe { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .escritorio .equipe button {
+    font: inherit; font-size: 0.88rem; color: var(--tinta); background: #fff; cursor: pointer;
+    border: 1px solid var(--fio); border-radius: 3px; padding: 0.25rem 0.6rem;
+  }
+  .escritorio .equipe button:hover { border-color: var(--tinta); }
+  .escritorio .equipe button[aria-pressed="true"] { background: var(--marca); border-color: var(--tinta); }
+  .escritorio .equipe button.humano { font-weight: 700; }
+  .escritorio .ficha { min-height: 7.5rem; }
+  .escritorio .ficha h3 { margin-top: 0; }
+  .escritorio .ficha p { margin: 0 0 0.6rem; }
+  .escritorio .ficha .ficha-vazia { color: var(--grafite); font-style: italic; }
+  .escritorio .ficha dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; }
+  .escritorio .ficha dt { font-weight: 700; }
+  .escritorio .ficha dd { margin: 0; }
+  @media (max-width: 40rem) { .escritorio .ficha dl { grid-template-columns: 1fr; } .escritorio .ficha dd { margin-bottom: 0.4rem; } }
 </style>
 </head>
 <body>
@@ -145,6 +177,7 @@
       <a href="#autores">Para autores</a>
       <a href="#servicos">Serviços</a>
       <a href="#ia">Como usamos IA</a>
+      <a href="#escritorio">O escritório</a>
       <a href="#privacidade">Privacidade</a>
     </nav>
   </header>
@@ -211,6 +244,35 @@
       <p>Em todos os casos, um editor humano revisa o resultado antes de ele chegar a você ou ao leitor.</p>
     </section>
 
+    <section class="parte escritorio" id="escritorio" aria-labelledby="t-escritorio">
+      <div class="bloco">
+        <h2 id="t-escritorio">O escritório</h2>
+        <p>Cada mesa é ocupada por um agente de inteligência artificial com uma função editorial. A sala do canto é do editor responsável, uma pessoa, que aprova tudo o que sai daqui. Acompanhe um manuscrito passando pelas salas, ou clique numa mesa para ver o que cada agente faz.</p>
+      </div>
+
+      <figure class="tela-escritorio">
+        <div class="moldura">
+          <div class="barra" aria-hidden="true"><span></span><span></span><span></span><b>editora-ulhoa — escritório</b></div>
+          <canvas id="pixel" width="1280" height="720" role="img" aria-label="Escritório da Editora Ulhoa em pixel art, visto de cima: sete salas com as mesas dos agentes de IA e a sala do editor. Um manuscrito passa de mesa em mesa."></canvas>
+        </div>
+        <figcaption>
+          <p class="etapa" id="etapa" aria-live="polite">Um manuscrito acaba de chegar à recepção.</p>
+          <button type="button" class="pausa" id="pausa" aria-pressed="false">Pausar animação</button>
+        </figcaption>
+      </figure>
+
+      <div class="bloco">
+        <div>
+          <p class="equipe-titulo" id="t-equipe">Quem trabalha aqui</p>
+          <ul class="equipe" id="equipe" aria-labelledby="t-equipe"></ul>
+          <div class="ficha" id="ficha">
+            <p class="ficha-vazia">Escolha alguém da equipe, ou clique numa mesa, para ver o que faz.</p>
+          </div>
+        </div>
+        <aside class="nota">Os personagens do escritório representam agentes de IA, não funcionários. O editor é uma pessoa e assina cada livro publicado.</aside>
+      </div>
+    </section>
+
     <section class="parte bloco" id="privacidade" aria-labelledby="t-priv">
       <h2 id="t-priv">Privacidade</h2>
       <p>Os dados do formulário (nome, contato e informações sobre o livro) e o arquivo do manuscrito são usados apenas para avaliar o seu projeto, fazer o orçamento e prestar o serviço contratado, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
@@ -224,5 +286,366 @@
     <p>Contato e envio de originais pelo <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoBG_gl8H67ZXqpNmGmQoVUqMuPxhxPRBnK-4d3KUoddDFVw/viewform" rel="noopener">formulário</a>.</p>
   </footer>
 </div>
+<script>
+(function () {
+  var tela = document.getElementById("pixel");
+  if (!tela || !tela.getContext) return;
+  var W = 320, H = 180, ESC = 4;
+  var ctx = tela.getContext("2d");
+  var buf = document.createElement("canvas"); buf.width = W; buf.height = H;
+  var b = buf.getContext("2d");
+  var fundo = document.createElement("canvas"); fundo.width = W; fundo.height = H;
+  var f = fundo.getContext("2d");
+
+  // ---------- planta ----------
+  var SALAS = {
+    recepcao:   { x: 9,   y: 9,  w: 73, h: 73, nome: "Recepção",   piso: ["#d9cfbb", "#cdc2ab"], tipo: "ladrilho" },
+    redacao:    { x: 85,  y: 9,  w: 112, h: 73, nome: "Redação",   piso: ["#7f92bb", "#7489b3"], tipo: "carpete" },
+    checagem:   { x: 200, y: 9,  w: 111, h: 73, nome: "Checagem",  piso: ["#86ad92", "#7ba387"], tipo: "carpete" },
+    preparacao: { x: 9,   y: 98, w: 118, h: 73, nome: "Preparação", piso: ["#c8b07a", "#bea570"], tipo: "carpete" },
+    juridico:   { x: 130, y: 98, w: 67,  h: 73, nome: "Jurídico",  piso: ["#a294bf", "#988ab5"], tipo: "carpete" },
+    producao:   { x: 200, y: 98, w: 74,  h: 73, nome: "Produção",  piso: ["#8fb1ba", "#84a7b0"], tipo: "carpete" },
+    editor:     { x: 277, y: 98, w: 34,  h: 73, nome: "Editor",    piso: ["#a8745c", "#9c6a53"], tipo: "madeira" }
+  };
+  var PORTAS = { recepcao: 40, redacao: 140, checagem: 255, preparacao: 60, juridico: 163, producao: 237, editor: 294 };
+  var CORREDOR_Y = 90, ENTRADA = [5, 47];
+
+  var AGENTES = {
+    "leitor-critico": { nome: "Leitora crítica", sala: "recepcao", x: 45, y: 40, camisa: "#3f6fb5", cabelo: "#5a3a22", pele: "#e8b796",
+      faz: "Lê o manuscrito inteiro e escreve o parecer editorial: o que o livro é, o que funciona, o que falta, quanto trabalho a edição vai dar.",
+      entrega: "Parecer de leitura e uma estimativa de escopo para o orçamento.", confere: "O editor, que decide se a casa aceita o livro." },
+    "planejador-capitulo": { nome: "Planejador", sala: "redacao", x: 104, y: 36, camisa: "#c4553f", cabelo: "#2b2420", pele: "#c98e6a",
+      faz: "Nos livros da casa, desenha cada capítulo antes da escrita: o que entra, em que ordem e com qual fonte para cada fato.",
+      entrega: "Plano do capítulo, fato por fato.", confere: "O orquestrador confere se cada fato previsto tem fonte." },
+    "redator": { nome: "Redator", sala: "redacao", x: 141, y: 36, camisa: "#e0a33a", cabelo: "#7a4b2a", pele: "#f0c8a8",
+      faz: "Escreve os capítulos dos livros da casa a partir do plano e dos fichamentos. Não inventa cena, fala nem pensamento.",
+      entrega: "Rascunho com a marcação de fonte em cada afirmação.", confere: "Quatro revisores e, nos três primeiros capítulos, o editor." },
+    "ghostwriter": { nome: "Ghostwriter", sala: "redacao", x: 178, y: 36, camisa: "#5b4b8a", cabelo: "#1d1b22", pele: "#8d5a3f",
+      faz: "Escreve na voz do cliente, a partir das entrevistas gravadas com ele. Quando falta informação, pergunta em vez de supor.",
+      entrega: "Capítulos para aprovação do cliente.", confere: "O cliente aprova cada capítulo antes que ele siga adiante." },
+    "checador-fatos": { nome: "Checador", sala: "checagem", x: 214, y: 36, camisa: "#2f7d5b", cabelo: "#b5883f", pele: "#f0c8a8",
+      faz: "Confere cada data, nome, número e citação contra o documento original. Citação entre aspas só passa se o trecho existir na fonte.",
+      entrega: "Relatório de checagem e uma amostra para conferência humana.", confere: "O editor confere a amostra direto nos originais." },
+    "revisor-continuidade": { nome: "Continuidade", sala: "checagem", x: 249, y: 36, camisa: "#d0743c", cabelo: "#3b2a1e", pele: "#b67a55",
+      faz: "Garante que o livro não se contradiz: datas, idades, nomes e o que já foi contado em capítulos anteriores.",
+      entrega: "Lista de incoerências entre capítulos.", confere: "O editor." },
+    "atualizador-estado": { nome: "Arquivista", sala: "checagem", x: 283, y: 36, camisa: "#6c7a89", cabelo: "#9a9a9a", pele: "#e8b796",
+      faz: "Depois de cada capítulo aprovado, registra o que mudou na história e mantém a linha do tempo do livro em dia.",
+      entrega: "Estado do livro, capítulo a capítulo.", confere: "Nada é apagado: o histórico só cresce." },
+    "copidesque": { nome: "Copidesque", sala: "preparacao", x: 32, y: 130, camisa: "#b0413e", cabelo: "#6b3d1f", pele: "#f0c8a8",
+      faz: "Prepara o texto: norma culta, padronização, repetições, clareza. Respeita a voz do autor.",
+      entrega: "Texto preparado e um relatório de cada alteração.", confere: "O autor, que aceita ou recusa cada mudança." },
+    "revisor-estilo": { nome: "Estilo", sala: "preparacao", x: 67, y: 130, camisa: "#3a8fa3", cabelo: "#d6b25e", pele: "#e8b796",
+      faz: "Compara o texto com o guia de estilo do livro e aponta os vícios típicos de texto gerado por IA.",
+      entrega: "Apontamentos de estilo.", confere: "O editor." },
+    "revisor-provas": { nome: "Provas", sala: "preparacao", x: 102, y: 130, camisa: "#7d5aa6", cabelo: "#241c18", pele: "#9c6648",
+      faz: "Última leitura antes da publicação: ortografia, pontuação, tipografia, notas e referências.",
+      entrega: "Provas revisadas.", confere: "O editor, na aprovação final." },
+    "revisor-juridico": { nome: "Jurídico", sala: "juridico", x: 163, y: 130, camisa: "#3b4a6b", cabelo: "#4a3020", pele: "#d9a57f",
+      faz: "Procura riscos para o autor e para a editora: honra e privacidade de pessoas reais, direitos de imagem e de texto, autorizações.",
+      entrega: "Parecer de risco. Com risco alto, o livro para e vai para um advogado.", confere: "O editor e, quando preciso, um advogado." },
+    "editor-paratextos": { nome: "Produção", sala: "producao", x: 237, y: 130, camisa: "#4f9a62", cabelo: "#c2662f", pele: "#f0c8a8",
+      faz: "Escreve contracapa, orelhas, sinopse e nota de método, prepara os metadados e gera o ebook.",
+      entrega: "Paratextos, ebook e ficha para ISBN e lojas.", confere: "O editor e o autor." },
+    "editor": { nome: "Editor", sala: "editor", x: 293, y: 132, camisa: "#1d2b47", cabelo: "#3a2a20", pele: "#e0aa86", humano: true,
+      faz: "Uma pessoa. Decide o que a casa publica, lê o que os agentes não podem garantir sozinhos e assina cada livro.",
+      entrega: "Aceite, aprovações em cada portão e a decisão final de publicar.", confere: "Responde ao autor e ao leitor." }
+  };
+
+  var ETAPAS = [
+    { agentes: ["leitor-critico"], texto: "<b>Recepção.</b> Um manuscrito chega pelo site. A leitora crítica lê tudo e escreve o parecer." },
+    { agentes: ["editor"], texto: "<b>Editor.</b> Uma pessoa lê o parecer, decide se aceita o livro e envia o orçamento ao autor." },
+    { agentes: ["copidesque"], texto: "<b>Preparação.</b> O copidesque prepara o texto e anota cada alteração num relatório." },
+    { saida: true, texto: "<b>De volta ao autor.</b> As alterações vão para o autor, que aceita ou recusa uma a uma. O texto é dele." },
+    { agentes: ["checador-fatos"], texto: "<b>Checagem.</b> Em não ficção, cada fato e cada citação são conferidos contra a fonte original." },
+    { agentes: ["revisor-juridico"], texto: "<b>Jurídico.</b> O revisor procura riscos de honra, privacidade e direitos. Com risco alto, o livro para." },
+    { agentes: ["revisor-provas"], texto: "<b>Provas.</b> A última leitura antes de publicar: ortografia, pontuação e tipografia." },
+    { agentes: ["editor-paratextos"], texto: "<b>Produção.</b> Contracapa, sinopse, metadados e ebook." },
+    { agentes: ["editor"], texto: "<b>Editor.</b> A aprovação final é de uma pessoa. Só então o livro sai para as lojas." }
+  ];
+
+  // ---------- utilidades de pixel ----------
+  function px(c, x, y, w, h, cor) { c.fillStyle = cor; c.fillRect(Math.round(x), Math.round(y), w || 1, h || 1); }
+  function ruido(x, y) { var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return n - Math.floor(n); }
+  function sprite(c, linhas, x, y, cores) {
+    for (var j = 0; j < linhas.length; j++) for (var i = 0; i < linhas[j].length; i++) {
+      var k = linhas[j][i]; if (k !== "." && cores[k]) px(c, x + i, y + j, 1, 1, cores[k]);
+    }
+  }
+
+  // ---------- fundo estático ----------
+  function desenharFundo() {
+    px(f, 0, 0, W, H, "#1b1f2a");
+    // corredor de tacos
+    for (var x = 9; x < 311; x++) for (var y = 85; y < 95; y++) {
+      var taco = Math.floor((x + (y % 4 < 2 ? 0 : 4)) / 8);
+      px(f, x, y, 1, 1, (taco % 2) ? "#c49a63" : "#b98f59");
+      if (y % 4 === 0) px(f, x, y, 1, 1, "#a77f4d");
+    }
+    Object.keys(SALAS).forEach(function (k) {
+      var s = SALAS[k];
+      for (var x = s.x; x < s.x + s.w; x++) for (var y = s.y; y < s.y + s.h; y++) {
+        var cor;
+        if (s.tipo === "ladrilho") cor = ((Math.floor(x / 6) + Math.floor(y / 6)) % 2) ? s.piso[0] : s.piso[1];
+        else if (s.tipo === "madeira") cor = (Math.floor(y / 3) % 2) ? s.piso[0] : s.piso[1];
+        else cor = ruido(x, y) > 0.82 ? s.piso[1] : s.piso[0];
+        px(f, x, y, 1, 1, cor);
+      }
+    });
+    // paredes
+    var PAREDE = "#2c3142", TOPO = "#4b5168", FACE = "#686f88";
+    function paredeH(x1, x2, y) { px(f, x1, y, x2 - x1, 3, PAREDE); px(f, x1, y, x2 - x1, 1, TOPO); px(f, x1, y + 3, x2 - x1, 2, FACE); }
+    function paredeV(x, y1, y2) { px(f, x, y1, 3, y2 - y1, PAREDE); px(f, x, y1, 1, y2 - y1, TOPO); }
+    paredeH(6, 314, 6);
+    [[6, 33], [47, 133], [147, 248], [262, 314]].forEach(function (p) { paredeH(p[0], p[1], 82); });
+    [[6, 53], [67, 156], [170, 230], [244, 287], [301, 314]].forEach(function (p) { paredeH(p[0], p[1], 95); });
+    px(f, 6, 171, 308, 3, PAREDE); px(f, 6, 171, 308, 1, TOPO);
+    paredeV(6, 6, 40); paredeV(6, 55, 174); paredeV(311, 6, 174);
+    paredeV(82, 6, 85); paredeV(197, 6, 85); paredeV(127, 95, 174); paredeV(197, 95, 174); paredeV(274, 95, 174);
+    // soleiras das portas
+    [40, 140, 255].forEach(function (x) { px(f, x - 7, 82, 14, 3, "#b98f59"); });
+    [60, 163, 237, 294].forEach(function (x) { px(f, x - 7, 95, 14, 3, "#b98f59"); });
+    px(f, 6, 40, 3, 15, "#cdc2ab");
+    // capacho da entrada
+    px(f, 9, 42, 6, 11, "#8a3b34"); px(f, 10, 43, 4, 9, "#a64b40");
+    // móveis
+    vaso(f, 70, 12); vaso(f, 186, 12); vaso(f, 14, 101); vaso(f, 263, 101); vaso(f, 300, 112);
+    // recepção: sofá e mesinha
+    px(f, 13, 66, 26, 9, "#5a6c8f"); px(f, 13, 66, 26, 3, "#6e82a8"); px(f, 13, 66, 3, 9, "#4a5a78"); px(f, 36, 66, 3, 9, "#4a5a78");
+    px(f, 44, 68, 10, 6, "#8b5e3c"); px(f, 44, 68, 10, 1, "#a8774a"); px(f, 46, 69, 3, 2, "#f2efe6");
+    // redação: mesa de reunião
+    px(f, 100, 62, 82, 10, "#8b5e3c"); px(f, 100, 62, 82, 7, "#a8774a");
+    for (var c = 0; c < 7; c++) { px(f, 106 + c * 11, 59, 5, 3, "#454a5e"); px(f, 106 + c * 11, 72, 5, 3, "#454a5e"); }
+    px(f, 120, 64, 6, 4, "#f2efe6"); px(f, 150, 63, 7, 5, "#f2efe6"); px(f, 151, 64, 5, 1, "#9aa0ad");
+    // checagem: estante de arquivo
+    px(f, 297, 11, 12, 66, "#6b4a2f"); px(f, 297, 11, 12, 2, "#86603d");
+    var LOMBADAS = ["#c4553f", "#e0a33a", "#3f6fb5", "#2f7d5b", "#f2efe6", "#7d5aa6"];
+    for (var r = 0; r < 6; r++) {
+      px(f, 298, 14 + r * 10, 10, 1, "#4d3420");
+      for (var l = 0; l < 5; l++) px(f, 298 + l * 2, 15 + r * 10, 2, 8 - (l + r) % 3, LOMBADAS[(l + r * 2) % 6]);
+    }
+    // checagem: caixas de documentos
+    px(f, 205, 66, 10, 8, "#b9965c"); px(f, 205, 66, 10, 2, "#d2b277"); px(f, 216, 68, 8, 6, "#b9965c"); px(f, 216, 68, 8, 2, "#d2b277");
+    // preparação: quadro branco
+    px(f, 40, 99, 50, 3, "#e9ecef"); px(f, 40, 101, 50, 1, "#9aa0ad"); px(f, 45, 99, 14, 1, "#3f6fb5"); px(f, 62, 99, 20, 1, "#c4553f");
+    // jurídico: arquivo de aço e estante
+    px(f, 184, 101, 10, 18, "#7c8494"); px(f, 184, 101, 10, 2, "#959dad");
+    for (var g = 0; g < 3; g++) { px(f, 185, 104 + g * 5, 8, 1, "#5f6676"); px(f, 188, 106 + g * 5, 2, 1, "#c8ccd6"); }
+    px(f, 133, 101, 20, 8, "#6b4a2f"); for (var m = 0; m < 9; m++) px(f, 134 + m * 2, 102, 2, 6, LOMBADAS[m % 6]);
+    // produção: impressora e pilha de livros
+    px(f, 252, 152, 16, 10, "#9aa0ad"); px(f, 252, 152, 16, 3, "#c3c8d1"); px(f, 255, 150, 10, 2, "#f2efe6"); px(f, 254, 158, 12, 1, "#5f6676");
+    px(f, 205, 156, 9, 3, "#c4553f"); px(f, 205, 153, 9, 3, "#3f6fb5"); px(f, 206, 150, 8, 3, "#e0a33a");
+    // editor: tapete
+    px(f, 281, 150, 27, 16, "#7a3f36"); px(f, 283, 152, 23, 12, "#94503f");
+  }
+  function vaso(c, x, y) {
+    px(c, x + 1, y + 6, 5, 4, "#9a5b3a"); px(c, x + 1, y + 6, 5, 1, "#b86f48");
+    sprite(c, ["..g..", ".gGg.", "gGgGg", ".gGg.", "..g.."], x + 1, y + 1, { g: "#3f7a4a", G: "#5ba36a" });
+  }
+
+  // ---------- personagens ----------
+  var CORPO = ["..HHH..", ".HHHHH.", ".HPPPH.", ".PEPEP.", "..PPP..", ".SSSSS.", "SSSSSSS", "SSSSSSS", "SSSSSSS"];
+  function personagem(a, t, ativo) {
+    var x = a.x, y = a.y;
+    var sobe = ativo && Math.floor(t / 180) % 2 ? -1 : 0;
+    // cadeira
+    px(b, x - 3, y - 8, 11, 8, "#3a3f52"); px(b, x - 3, y - 8, 11, 1, "#555b72");
+    var pisca = Math.floor(t / 100 + x) % 40 === 0;
+    sprite(b, CORPO, x - 1, y - 10 + sobe, { H: a.cabelo, P: a.pele, E: pisca ? a.pele : "#1b1f2a", S: a.camisa });
+    if (a.humano) { px(b, x + 2, y - 4 + sobe, 1, 3, "#c4553f"); px(b, x + 1, y - 5 + sobe, 3, 1, "#f2efe6"); }
+    // mesa
+    px(b, x - 11, y, 23, 4, "#b07f50"); px(b, x - 11, y, 23, 1, "#c99665"); px(b, x - 11, y + 4, 23, 5, "#7a5233"); px(b, x - 11, y + 8, 23, 1, "#5c3d26");
+    // monitor
+    px(b, x - 9, y - 5, 8, 6, "#23272f"); px(b, x - 6, y + 1, 2, 1, "#23272f");
+    var tela = ativo ? (Math.floor(t / 120) % 2 ? "#8fe3ff" : "#6fd0f5") : "#36607a";
+    px(b, x - 8, y - 4, 6, 4, tela);
+    if (ativo) for (var l = 0; l < 3; l++) px(b, x - 7, y - 3 + l, 1 + ((Math.floor(t / 90) + l * 2) % 4), 1, "#1f4d63");
+    // papel e mãos
+    px(b, x + 5, y + 1, 5, 3, "#f2efe6");
+    var tec = ativo ? Math.floor(t / 110) % 2 : 0;
+    px(b, x - 1, y + (tec ? 1 : 0), 2, 1, a.pele); px(b, x + 4, y + (tec ? 0 : 1), 2, 1, a.pele);
+    // sinal de agente: luz de status acima da cabeça
+    if (!a.humano) {
+      var cor = ativo ? (Math.floor(t / 300) % 2 ? "#5be37d" : "#3fbf60") : "#7e8496";
+      px(b, x + 1, y - 14 + sobe, 3, 2, cor);
+    }
+    if (ativo) { // balão
+      px(b, x + 8, y - 17, 11, 6, "#f8f7f2"); px(b, x + 9, y - 11, 2, 1, "#f8f7f2");
+      var n = Math.floor(t / 300) % 4;
+      for (var d = 0; d < 3; d++) px(b, x + 10 + d * 3, y - 15, 1, 1, d < n ? "#1d2b47" : "#c9ccc4");
+    }
+  }
+
+  // ---------- gato ----------
+  var gato = { x: 120, y: 88, alvo: 120, espera: 0, dir: 1 };
+  function moverGato(dt) {
+    if (gato.espera > 0) { gato.espera -= dt; return; }
+    var d = gato.alvo - gato.x;
+    if (Math.abs(d) < 0.5) { gato.espera = 2500 + ruido(gato.x, gato.alvo) * 5000; gato.alvo = 16 + ruido(gato.alvo, 7) * 285; return; }
+    gato.dir = d > 0 ? 1 : -1;
+    gato.x += gato.dir * Math.min(Math.abs(d), 16 * dt / 1000);
+  }
+  function desenharGato(t) {
+    var andando = gato.espera <= 0, p = Math.floor(t / 150) % 2;
+    var linhas = andando
+      ? ["......t", "o.o..t.", "ooooooo", ".ooooo.", p ? ".o...o." : "o.o.o.o"]
+      : ["o.o....", "oooo...", "ooooot.", "ooooo.t", "ooooo.."];
+    var x = Math.round(gato.x), y = gato.y;
+    for (var j = 0; j < linhas.length; j++) for (var i = 0; i < 7; i++) {
+      var k = linhas[j][gato.dir > 0 ? 6 - i : i];
+      if (k === "o") px(b, x + i, y + j, 1, 1, (i + j) % 3 ? "#e08a3c" : "#c9722c");
+      if (k === "t") px(b, x + i, y + j, 1, 1, "#c9722c");
+    }
+  }
+
+  // ---------- manuscrito ----------
+  function desenharManuscrito(pos, devolvido) {
+    var x = Math.round(pos[0]) - 3, y = Math.round(pos[1]) - 5;
+    var bob = Math.floor(relogio / 250) % 2;
+    px(b, x + 1, y + 9, 7, 1, "rgba(0,0,0,0.3)");
+    y -= bob;
+    px(b, x, y, 7, 9, "#1d2b47"); px(b, x + 1, y + 1, 5, 7, devolvido ? "#f1df7e" : "#ffffff");
+    for (var l = 0; l < 3; l++) px(b, x + 2, y + 2 + l * 2, l === 2 ? 2 : 3, 1, "#9aa0ad");
+    px(b, x + 5, y + 1, 1, 1, "#c4553f");
+  }
+
+  // ---------- rotas ----------
+  function alvo(e) {
+    if (e.saida) return { sala: "recepcao", pt: ENTRADA };
+    var a = AGENTES[e.agentes[0]]; return { sala: a.sala, pt: [a.x + 7, a.y + 1] };
+  }
+  function portaPt(sala) { var s = SALAS[sala]; return [PORTAS[sala], s.y < 85 ? 80 : 100]; }
+  function rota(de, para) {
+    if (de.sala === para.sala) return [para.pt];
+    var pd = portaPt(de.sala), pp = portaPt(para.sala);
+    return [pd, [pd[0], CORREDOR_Y], [pp[0], CORREDOR_Y], pp, para.pt];
+  }
+
+  // ---------- estado e interface ----------
+  var legenda = document.getElementById("etapa"), botao = document.getElementById("pausa");
+  var ficha = document.getElementById("ficha"), equipe = document.getElementById("equipe");
+  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pos = ENTRADA.slice(), atual = -1, onde = { sala: "recepcao", pt: ENTRADA };
+  var fila = [], espera = 0, chegou = false, rodando = !reduzido, visivel = true, ultimo = null, relogio = 0;
+  var escolhido = null, VEL = 52, PAUSA = 3600;
+  var botoes = {};
+
+  Object.keys(AGENTES).forEach(function (id) {
+    var a = AGENTES[id], li = document.createElement("li"), bt = document.createElement("button");
+    bt.type = "button"; bt.textContent = a.nome + (a.humano ? " (pessoa)" : "");
+    bt.setAttribute("aria-pressed", "false"); if (a.humano) bt.className = "humano";
+    bt.addEventListener("click", function () { mostrar(id); });
+    li.appendChild(bt); equipe.appendChild(li); botoes[id] = bt;
+  });
+
+  function mostrar(id) {
+    var a = AGENTES[id]; escolhido = id;
+    Object.keys(botoes).forEach(function (k) { botoes[k].setAttribute("aria-pressed", String(k === id)); });
+    ficha.innerHTML = "";
+    var h = document.createElement("h3"); h.textContent = a.nome + (a.humano ? " (pessoa)" : " (agente de IA)");
+    var p = document.createElement("p"); p.textContent = a.faz;
+    var dl = document.createElement("dl");
+    [["Entrega", a.entrega], ["Quem confere", a.confere]].forEach(function (par) {
+      var dt = document.createElement("dt"); dt.textContent = par[0];
+      var dd = document.createElement("dd"); dd.textContent = par[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    ficha.appendChild(h); ficha.appendChild(p); ficha.appendChild(dl);
+    if (reduzido || !rodando) desenhar();
+  }
+
+  tela.addEventListener("click", function (ev) {
+    var r = tela.getBoundingClientRect();
+    var x = (ev.clientX - r.left) / r.width * W, y = (ev.clientY - r.top) / r.height * H;
+    Object.keys(AGENTES).forEach(function (id) {
+      var a = AGENTES[id];
+      if (Math.abs(x - a.x) < 13 && y > a.y - 16 && y < a.y + 14) mostrar(id);
+    });
+  });
+
+  function proxima() {
+    atual = (atual + 1) % (ETAPAS.length + 1);
+    chegou = false;
+    if (atual === ETAPAS.length) {
+      legenda.innerHTML = "<b>Publicado.</b> Enquanto isso, outro manuscrito chega à recepção.";
+      fila = []; pos = ENTRADA.slice(); onde = { sala: "recepcao", pt: ENTRADA }; espera = PAUSA * 0.7;
+      return;
+    }
+    var e = ETAPAS[atual], destino = alvo(e);
+    fila = rota(onde, destino); onde = destino;
+    legenda.innerHTML = e.texto;
+    if (reduzido) { pos = destino.pt.slice(); fila = []; chegou = true; desenhar(); }
+  }
+
+  function desenhar() {
+    var t = relogio;
+    b.drawImage(fundo, 0, 0);
+    var e = ETAPAS[atual], ativos = (chegou && e && e.agentes) ? e.agentes : [];
+    if (chegou && e && !e.saida) { var s = SALAS[AGENTES[e.agentes[0]].sala]; px(b, s.x, s.y, s.w, s.h, "rgba(255,236,140,0.24)"); }
+    Object.keys(AGENTES).forEach(function (id) { personagem(AGENTES[id], t, ativos.indexOf(id) >= 0); });
+    if (escolhido) { var a = AGENTES[escolhido]; b.strokeStyle = "#f1df7e"; b.lineWidth = 1; b.strokeRect(a.x - 13.5, a.y - 18.5, 27, 30); }
+    desenharGato(t);
+    if (atual < ETAPAS.length) desenharManuscrito(pos, !!(e && e.saida));
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(buf, 0, 0, W * ESC, H * ESC);
+    // rótulos
+    ctx.textBaseline = "top";
+    ctx.font = "26px VT323, ui-monospace, monospace";
+    Object.keys(SALAS).forEach(function (k) {
+      var s = SALAS[k];
+      if (k === "editor") return rotulo(s.nome, (s.x + 3) * ESC, (s.y + 3) * ESC, "#f8f7f2", "rgba(29,43,71,0.85)");
+      rotulo(s.nome, (s.x + 3) * ESC, (s.y + 3) * ESC, "#f8f7f2", "rgba(27,31,42,0.7)");
+    });
+    ctx.font = "19px VT323, ui-monospace, monospace";
+    Object.keys(AGENTES).forEach(function (id) {
+      var a = AGENTES[id];
+      var largura = ctx.measureText(a.nome).width;
+      rotulo(a.nome, a.x * ESC - largura / 2, (a.y + 11) * ESC, a.humano ? "#1d2b47" : "#f8f7f2", a.humano ? "#f1df7e" : "rgba(27,31,42,0.72)");
+    });
+  }
+  function rotulo(txt, x, y, cor, caixa) {
+    var w = ctx.measureText(txt).width;
+    ctx.fillStyle = caixa; ctx.fillRect(Math.round(x) - 5, Math.round(y) - 2, Math.round(w) + 10, 24);
+    ctx.fillStyle = cor; ctx.fillText(txt, Math.round(x), Math.round(y));
+  }
+
+  function quadro(ts) {
+    if (ultimo === null) ultimo = ts;
+    var dt = Math.min(ts - ultimo, 100); ultimo = ts;
+    if (rodando && visivel) {
+      relogio += dt;
+      moverGato(dt);
+      if (fila.length) {
+        var p = fila[0], dx = p[0] - pos[0], dy = p[1] - pos[1], dist = Math.sqrt(dx * dx + dy * dy), passo = VEL * dt / 1000;
+        if (dist <= passo) { pos = p.slice(); fila.shift(); if (!fila.length) { chegou = true; espera = PAUSA; } }
+        else { pos[0] += dx / dist * passo; pos[1] += dy / dist * passo; }
+      } else if ((espera -= dt) <= 0) proxima();
+      desenhar();
+    }
+    requestAnimationFrame(quadro);
+  }
+
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }, { threshold: 0.15 }).observe(tela);
+  document.addEventListener("visibilitychange", function () { ultimo = null; });
+
+  if (reduzido) {
+    botao.textContent = "Próxima etapa"; botao.removeAttribute("aria-pressed");
+    botao.addEventListener("click", proxima);
+  } else {
+    botao.addEventListener("click", function () {
+      rodando = !rodando;
+      botao.textContent = rodando ? "Pausar animação" : "Continuar animação";
+      botao.setAttribute("aria-pressed", String(!rodando));
+    });
+  }
+
+  desenharFundo();
+  proxima();
+  desenhar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenhar);
+  if (!reduzido) requestAnimationFrame(quadro);
+})();
+</script>
 </body>
 </html>
